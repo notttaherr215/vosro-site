@@ -47,45 +47,10 @@
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       text-decoration: none;
     }
-    /* Chase invite */
-    #chase { display: none; max-width: 420px; }
-    #chase .flag { font-size: 3.4rem; margin-bottom: 14px; }
-    #chase h1 { font-size: 1.7rem; margin-bottom: 10px; }
-    #chase .sub { color: #9a9ab5; margin-bottom: 26px; }
-    .code-box {
-      background: #10101a; border: 1px solid #26263a; border-radius: 16px;
-      padding: 18px 20px; margin-bottom: 26px;
-    }
-    .code-label { font-size: 0.72rem; letter-spacing: 0.18em; color: #6b6b8a; font-weight: 800; margin-bottom: 8px; }
-    .code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 1.9rem; font-weight: 800; letter-spacing: 0.08em; color: #f5c842;
-      word-break: break-all;
-    }
-    .steps { text-align: left; margin: 0 auto 30px; max-width: 340px; color: #c9c9de; font-size: 0.92rem; }
-    .steps li { margin: 8px 0 8px 4px; padding-left: 6px; }
-    .steps b { color: #efefef; }
   </style>
 </head>
 <body>
   <a href="/" class="logo">VORSO</a>
-
-  <!-- Challenge invite (shown for /c/<code> links) -->
-  <div id="chase">
-    <div class="flag">🏁</div>
-    <h1>You've been challenged!</h1>
-    <p class="sub">A friend wants you to race their run in <b>The Chase</b> on VORSO — same distance, fastest time wins.</p>
-    <div class="code-box">
-      <div class="code-label">YOUR CHALLENGE CODE</div>
-      <div class="code" id="code">—</div>
-    </div>
-    <ol class="steps">
-      <li><b>Get VORSO</b> — free on the App Store.</li>
-      <li><b>Sign up</b> and pick your @username.</li>
-      <li>Open <b>The Chase &rarr; My Run Challenges &rarr; Join with a code</b> and enter the code above.</li>
-    </ol>
-    <a href="https://apps.apple.com/app/id6774965681" class="cta">Get VORSO &rarr;</a>
-  </div>
 
   <!-- Standard 404 (shown for everything else) -->
   <div id="notfound">
@@ -101,17 +66,11 @@
   </div>
 
   <script>
-    // Challenge share links look like /c/<code>. GitHub Pages serves 404.html for these
-    // (no per-code file), so detect the path here and render the invite instead of a 404.
+    // Older app versions share /c/<code>. GitHub Pages has no file for those, so they land here:
+    // pass the code on to the invite page.
     (function () {
       var m = window.location.pathname.match(/^\/c\/([A-Za-z0-9_-]+)\/?$/);
-      if (m) {
-        var code = decodeURIComponent(m[1]).toUpperCase();
-        document.getElementById('code').textContent = code;
-        document.getElementById('chase').style.display = 'block';
-        document.getElementById('notfound').style.display = 'none';
-        document.title = 'You have been challenged - VORSO';
-      }
+      if (m) window.location.replace('/c/?id=' + m[1].toLowerCase());
     })();
   </script>
 </body>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You've been challenged on VORSO</title>
+  <meta name="robots" content="noindex" />
+  <meta name="description" content="A friend wants to see if you can beat them. Free on the App Store." />
+  <!-- What WhatsApp, iMessage and Instagram show when somebody sends the link. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="You've been challenged on VORSO" />
+  <meta property="og:description" content="A friend wants to see if you can beat them. Free on the App Store." />
+  <meta property="og:image" content="https://vorso.org/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #07070d; color: #efefef;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      padding: 84px 24px 32px;
+    }
+    h1 { font-size: 1.5rem; font-weight: 800; margin-bottom: 10px; }
+    p { font-size: 0.95rem; color: #6b6b8a; margin-bottom: 36px; max-width: 340px; }
+    a.cta {
+      display: inline-block;
+      background: linear-gradient(135deg, #4a9eff, #ff6b35);
+      color: #fff; font-weight: 700; font-size: 0.95rem;
+      padding: 14px 32px; border-radius: 100px; text-decoration: none;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    a.cta:hover { opacity: 0.88; transform: scale(1.04); }
+    .logo {
+      position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
+      font-size: 1rem; font-weight: 900; letter-spacing: 0.16em;
+      background: linear-gradient(135deg, #4a9eff, #ff6b35);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+    main { max-width: 420px; }
+    main .flag { font-size: 3.4rem; margin-bottom: 14px; }
+    main h1 { font-size: 1.7rem; margin-bottom: 10px; }
+    main .sub { color: #9a9ab5; margin-bottom: 26px; }
+    .code-box {
+      background: #10101a; border: 1px solid #26263a; border-radius: 16px;
+      padding: 18px 20px; margin-bottom: 26px;
+    }
+    .code-label { font-size: 0.72rem; letter-spacing: 0.18em; color: #6b6b8a; font-weight: 800; margin-bottom: 8px; }
+    .code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.9rem; font-weight: 800; letter-spacing: 0.08em; color: #f5c842;
+      word-break: break-all;
+    }
+    .steps { text-align: left; padding-left: 22px; margin: 0 auto 30px; max-width: 340px; color: #c9c9de; font-size: 0.92rem; }
+    .steps li { margin: 8px 0 8px 4px; padding-left: 6px; }
+    .steps b { color: #efefef; }
+      a.cta { min-height: 48px; }
+    .second { display: inline-block; margin-top: 18px; padding: 12px 20px; color: #efefef; font-weight: 700; font-size: 0.95rem; }
+    button.copy {
+      margin-top: 12px; background: none; border: 1px solid #26263a; color: #c9c9de; border-radius: 100px;
+      padding: 10px 20px; font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    }
+    :focus-visible { outline: 2px solid #f5c842; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <a href="/" class="logo">VORSO</a>
+
+  <main>
+    <div class="flag" id="icon" aria-hidden="true">🏁</div>
+    <h1>You've been challenged!</h1>
+    <p class="sub" id="what">A friend wants to see if you can beat them on VORSO.</p>
+
+    <div class="code-box" id="box" hidden>
+      <div class="code-label">YOUR CHALLENGE CODE</div>
+      <div class="code" id="code"></div>
+      <button class="copy" id="copy" type="button">Copy code</button>
+    </div>
+
+    <ol class="steps" id="steps">
+      <li><b>Get VORSO</b>, free on the App Store.</li>
+      <li><b>Sign up</b> and pick your @username.</li>
+      <li id="join">Open <b>Games</b>, pick the game, then <b>Join with a code</b>.</li>
+    </ol>
+
+    <a href="https://apps.apple.com/app/id6774965681" class="cta" id="get">Get VORSO &rarr;</a><br>
+    <a href="#" class="second" id="open" hidden>Already have it? Open VORSO</a>
+  </main>
+
+  <script>
+    // Invite links look like /c/?id=<code>&g=run|cards. Links from older app versions (/c/<code>)
+    // are sent here by 404.html and don't say which game they're for.
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var id = (q.get('id') || '').toLowerCase();
+      var game = q.get('g');
+      var $ = function (x) { return document.getElementById(x); };
+
+      if (game === 'run') {
+        $('what').innerHTML = 'A friend wants you to race their run in <b>The Chase</b>. Same distance, fastest time wins.';
+        $('join').innerHTML = 'Open <b>Games &rarr; The Chase &rarr; My Run Challenges &rarr; Join with a code</b>.';
+      } else if (game === 'cards') {
+        $('icon').textContent = '🃏';
+        $('what').innerHTML = 'A friend wants you to beat their deck in <b>Card Battle Arena</b>. Same cards, same order, most reps wins.';
+        $('join').innerHTML = 'Open <b>Games &rarr; Card Battle Arena</b>, tap the flags at the top, then <b>#</b>, and enter the code.';
+      }
+      if (/^[a-z0-9_-]{4,40}$/.test(id)) {
+        $('code').textContent = id.toUpperCase();
+        $('box').hidden = false;
+        $('open').href = 'vorso://c/?id=' + id + (game === 'run' || game === 'cards' ? '&g=' + game : '');
+        $('open').hidden = false;
+        $('copy').onclick = function () {
+          if (navigator.clipboard) navigator.clipboard.writeText(id.toUpperCase()).then(function () { $('copy').textContent = 'Copied'; });
+        };
+        if (!navigator.clipboard) $('copy').hidden = true;
+      }
+      // There is no Android app to send people to yet.
+      if (/android/i.test(navigator.userAgent)) {
+        $('steps').hidden = $('open').hidden = $('box').hidden = true;
+        $('get').textContent = 'Tell me when it\u2019s on Android';
+        $('get').href = '/#waitlist';
+        $('what').innerHTML += ' VORSO is on iPhone today, and the Android app is on its way.';
+      }
+    })();
+  </script>
+</body>
+</html>
