@@ -32,9 +32,9 @@
   <nav><a href="/">← VORSO</a></nav>
   <main>
     <h1>Privacy Policy</h1>
-    <p class="date">Last updated: 23 August 2026</p>
-    <p class="intro">VORSO is a fitness platform built around workout games, with a social layer where you can follow other people, share posts, compete on leaderboards, play online head-to-head matches, and cheer each other on. We believe your data belongs to you. This policy explains exactly what we collect, why, where it lives, who can see it, and what rights you have over it.</p>
-    <p class="intro" style="margin-top:-28px;">When you play an <strong>online match</strong>, the score and time you submit for that match are shared with your opponent so a winner can be shown — the same score and time data described for leaderboards below.</p>
+    <p class="date">Last updated: 1 January 2027</p>
+    <p class="intro">VORSO is a fitness platform built around workout games, with a social layer where you can follow other people, share posts, compete on leaderboards, take on each other's challenges, and cheer each other on. We believe your data belongs to you. This policy explains exactly what we collect, why, where it lives, who can see it, and what rights you have over it.</p>
+    <p class="intro" style="margin-top:-28px;">When you take on a <strong>challenge</strong>, your username and the score and time you submit are shown to the other people in it, so a winner can be shown — the same score and time data described for leaderboards below.</p>
 
     <h2>1. Who We Are</h2>
     <p>VORSO ("we", "us", "our") operates the VORSO mobile application and the website at <a href="https://vorso.org">vorso.org</a>. For any privacy enquiries, contact us at <a href="mailto:customerfeedback@vorso.org">customerfeedback@vorso.org</a>.</p>
@@ -56,6 +56,12 @@
             <td><strong>Email address</strong></td>
             <td>Send sign-in one-time codes; identify your account</td>
             <td>AWS Cognito (US-East)</td>
+            <td>Until you delete your account</td>
+          </tr>
+          <tr>
+            <td><strong>Password</strong> (optional) — only if you choose to set one</td>
+            <td>Sign in without an email code</td>
+            <td>AWS Cognito (US-East), in a protected form we cannot read. Your phone also keeps a copy in its own secure storage, so you stay signed in.</td>
             <td>Until you delete your account</td>
           </tr>
           <tr>
@@ -83,6 +89,12 @@
             <td>Until you leave the leaderboard or delete your account</td>
           </tr>
           <tr>
+            <td><strong>Lift records</strong> — exercise, weight and reps <span class="pill">Public</span></td>
+            <td>Show your records on your profile and rank them against others. You can keep any lift private when you log it.</td>
+            <td>AWS DynamoDB (US-East)</td>
+            <td>Until you delete the lift or your account</td>
+          </tr>
+          <tr>
             <td><strong>Social graph</strong> — who you follow, who follows you, follow requests, blocks</td>
             <td>Power following, friend leaderboards, and blocking</td>
             <td>AWS DynamoDB (US-East)</td>
@@ -101,22 +113,40 @@
             <td>Until you delete the content or your account</td>
           </tr>
           <tr>
+            <td><strong>Photos and form videos you post</strong> (optional) <span class="pill">Public</span></td>
+            <td>Show them on your post in the feed. Form videos <strong>stay on your phone unless you choose to post them</strong>. Everything you post is checked automatically for content that breaks our rules.</td>
+            <td>AWS S3 (private bucket, US-East), shown through links that expire</td>
+            <td>Until you delete the post or your account</td>
+          </tr>
+          <tr>
+            <td><strong>Direct messages</strong> — between two people who follow each other</td>
+            <td>Let you message each other. Only the two of you see them in the app. They are encrypted in transit and in storage, but they are <strong>not end-to-end encrypted</strong>.</td>
+            <td>AWS DynamoDB (US-East)</td>
+            <td>Until either of you deletes your account</td>
+          </tr>
+          <tr>
             <td><strong>Notifications &amp; interactions</strong> — who followed, liked, commented, or challenged you</td>
             <td>Show your in-app notifications inbox</td>
             <td>AWS DynamoDB (US-East)</td>
             <td>Until you delete your account</td>
           </tr>
           <tr>
+            <td><strong>Push notification token</strong> (optional) — an identifier for your device, only if you allow notifications</td>
+            <td>Send you push notifications</td>
+            <td>AWS DynamoDB (US-East)</td>
+            <td>Until you sign out or delete your account</td>
+          </tr>
+          <tr>
             <td><strong>Reports you submit</strong> — about a user, post, or comment</td>
             <td>Review and act on content that breaks our rules (content moderation)</td>
             <td>AWS DynamoDB (US-East)</td>
-            <td>Retained as needed for safety and legal compliance</td>
+            <td>Retained as needed for safety and legal compliance. If you delete your account, your name is removed from reports you made.</td>
           </tr>
           <tr>
             <td><strong>Workout history, streaks, XP, personal bests</strong></td>
             <td>Show your progress across your devices</td>
-            <td>Your device, plus your own private iCloud account (Apple)</td>
-            <td>Until you delete the app and your iCloud data, or request deletion</td>
+            <td><strong>iPhone:</strong> your device, plus your own private iCloud account (Apple).<br><strong>Android:</strong> your device only — this data is not synced anywhere.</td>
+            <td>Until you delete the app (and, on iPhone, your iCloud data), or request deletion</td>
           </tr>
           <tr>
             <td><strong>Profile photo</strong> (optional)</td>
@@ -132,7 +162,7 @@
           </tr>
           <tr>
             <td><strong>Run tracking</strong> (The Chase) — distance, time, pace &amp; calories, measured from your device's <strong>precise GPS while a run is active</strong></td>
-            <td>Track your run and rank you on The Chase leaderboards. Your GPS <strong>route/map is processed on your device and is not uploaded</strong> — only the run summary (distance, time, pace, calories, score) is sent to us.</td>
+            <td>Track your run and rank you on The Chase leaderboards. Your GPS <strong>route/map is processed on your device and is not uploaded</strong> — only the run summary (distance, time, pace, calories, score) is sent to us. If you post a run without a photo, its picture can include the <strong>outline of your route</strong>, with no map, street names or location attached.</td>
             <td>Run summary on AWS DynamoDB (US-East); your GPS route stays on your device</td>
             <td>Until you delete your account</td>
           </tr>
@@ -149,10 +179,16 @@
             <td>Until you change them or delete your account</td>
           </tr>
           <tr>
+            <td><strong>App usage events</strong> — such as opening the app, finishing a workout or run (with its reps or distance), posting, or following someone</td>
+            <td>Understand which features people use, so we can improve them</td>
+            <td>PostHog (United States), under your internal account ID, never your name or email</td>
+            <td>Until you ask us to delete them</td>
+          </tr>
+          <tr>
             <td><strong>Feedback messages</strong></td>
             <td>Improve the product; respond to you</td>
-            <td>Our email inbox (customerfeedback@vorso.org)</td>
-            <td>Deleted periodically; no longer than 2 years</td>
+            <td>AWS DynamoDB (US-East) and our email inbox (customerfeedback@vorso.org)</td>
+            <td>Until you delete your account; emailed copies for no longer than 2 years</td>
           </tr>
           <tr>
             <td><strong>Waitlist submissions</strong> (website)</td>
@@ -163,12 +199,13 @@
         </tbody>
       </table>
     </div>
-    <p>When you run in <strong>The Chase</strong>, we use your device's <strong>precise GPS</strong> to measure your distance, pace and route — but <strong>only while a run is active</strong> (and only if you start one; it may keep tracking with the screen off, shown by the system location indicator). Crucially, your GPS route is <strong>processed on your device</strong>: we upload only your <strong>run summary</strong> (distance, time, pace, calories and score) to power the leaderboards — <strong>we do not upload your route or map</strong>. Separately and optionally, an <strong>approximate, city-level location</strong> (a coarse area label and short geohash, never precise coordinates) powers city/country leaderboards and "players near you". We do <strong>not</strong> collect health metrics from Apple Health, biometric data, or advertising identifiers. We use <strong>privacy-respecting product analytics (PostHog)</strong> to understand how the app is used so we can improve it — for example which games and features people use, and how often. These usage events are keyed to your account's internal user identifier (or an anonymous, per-install identifier when you're signed out) — <strong>never</strong> to your name or email — and we do <strong>not</strong> use advertising identifiers, ad-tech SDKs (no Firebase, Mixpanel, or equivalent), or share this data for advertising.</p>
+    <p>When you run in <strong>The Chase</strong>, we use your device's <strong>precise GPS</strong> to measure your distance, pace and route — but <strong>only while a run is active</strong> (and only if you start one; it may keep tracking with the screen off, shown by the system location indicator). Crucially, your GPS route is <strong>processed on your device</strong>: we upload only your <strong>run summary</strong> (distance, time, pace, calories and score) to power the leaderboards — <strong>we do not upload your GPS coordinates or map</strong>. If you post a run to the feed without a photo, the picture on the post can show the outline of your route, without a map or location. Separately and optionally, an <strong>approximate, city-level location</strong> (a coarse area label and short geohash, never precise coordinates) powers city/country leaderboards and "players near you". We do <strong>not</strong> collect health metrics from Apple Health, biometric data, or advertising identifiers. We use <strong>privacy-respecting product analytics (PostHog)</strong> to understand how the app is used so we can improve it — for example which games and features people use, and how often. These usage events are keyed to your account's internal user identifier (or an anonymous, per-install identifier when you're signed out) — <strong>never</strong> to your name or email — and we do <strong>not</strong> use advertising identifiers, ad-tech SDKs (no Firebase, Mixpanel, or equivalent), or share this data for advertising.</p>
     <p>If you use <strong>"Find friends from Contacts"</strong> (entirely optional), your contacts <strong>never leave your device</strong>. We create a <strong>one-way SHA-256 hash</strong> of each contact's email address on your phone and send only those scrambled hashes — never the emails, phone numbers, names, or the contacts themselves — to check which of your contacts already have a VORSO account. So that friends who have <em>your</em> email can find you, we store a one-way hash of your own email address (never the email itself), which is deleted when you delete your account. Because we only ever send and store <strong>one-way hashes</strong>, we never receive or keep your contacts' actual email addresses.</p>
 
     <h2>3. What Stays on Your Device vs. What We Store</h2>
-    <p><strong>On your device (and your private iCloud):</strong> your workout history, streaks, XP, personal bests, and profile photo. This is synced only between your device and <strong>your own iCloud account</strong> — it is not sent to VORSO's servers and is not accessible to us.</p>
-    <p><strong>On our servers (AWS, US-East):</strong> your account, username, age, optional profile details, and — when you use the social and leaderboard features — your scores, posts, comments, likes, follows, and reports. This is what makes leaderboards and the feed work across users.</p>
+    <p><strong>On your device:</strong> your workout history, streaks, XP, personal bests, and profile photo. This is <strong>not sent to VORSO's servers and is not accessible to us</strong> on either platform.</p>
+    <p>How it is kept differs by platform. On <strong>iPhone</strong>, this data is synced between your devices through <strong>your own private iCloud account</strong>, so it follows you to a new iPhone. On <strong>Android</strong>, it is stored <strong>only on the device itself</strong> and is not synced to any cloud account — which means that uninstalling the app, or moving to a new Android phone, will not carry this data over.</p>
+    <p><strong>On our servers (AWS, US-East):</strong> your account, username, age, optional profile details, and — when you use the social and leaderboard features — your scores, lift records, posts, photos and videos you post, direct messages, comments, likes, follows, and reports. This is what makes leaderboards and the feed work across users.</p>
 
     <h2>4. Social Features &amp; What Others Can See</h2>
     <p>VORSO is social by design. When you use these features, other people can see certain information:</p>
@@ -183,14 +220,14 @@
     <p>Your real name and email are <strong>never</strong> shown to other users — only your chosen username.</p>
 
     <h2>5. Content Moderation &amp; Safety</h2>
-    <p>VORSO has <strong>zero tolerance for objectionable content or abusive behaviour</strong>. We provide in-app tools to <strong>block</strong> users and <strong>report</strong> users, posts, comments, and photos. We review reports and take action — including removing content and disabling accounts — and we aim to act on reports of objectionable content within 24 hours. Continued or serious violations result in permanent removal from the Service. See our <a href="/terms.html">Terms of Service</a> for the full content policy.</p>
+    <p>VORSO has <strong>zero tolerance for objectionable content or abusive behaviour</strong>. We provide in-app tools to <strong>block</strong> users and <strong>report</strong> users, posts, comments, and photos. Photos and videos you post are scanned automatically by Amazon Rekognition before other people can see them. We review reports and take action — including removing content and disabling accounts — and we aim to act on reports of objectionable content within 24 hours. Continued or serious violations result in permanent removal from the Service. See our <a href="/terms.html">Terms of Service</a> for the full content policy.</p>
 
     <h2>6. Third-Party Services We Use</h2>
     <p>We use a small number of carefully selected services:</p>
     <ul>
-      <li><strong>Amazon Web Services (AWS)</strong> — AWS Cognito handles sign-in authentication (stores your email); AWS DynamoDB and related services store your account, leaderboard, and social data in the US-East region. Amazon's privacy policy: <a href="https://aws.amazon.com/privacy/" target="_blank" rel="noopener">aws.amazon.com/privacy</a></li>
+      <li><strong>Amazon Web Services (AWS)</strong> — AWS Cognito handles sign-in authentication (stores your email); AWS DynamoDB and related services store your account, leaderboard, and social data in the US-East region; AWS S3 stores photos and videos you post, and Amazon Rekognition checks them for content that breaks our rules. Amazon's privacy policy: <a href="https://aws.amazon.com/privacy/" target="_blank" rel="noopener">aws.amazon.com/privacy</a></li>
       <li><strong>Resend</strong> — delivers one-time sign-in codes and feedback confirmation emails. Email content passes through Resend transiently and is not retained by them. <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">resend.com/legal/privacy-policy</a></li>
-      <li><strong>Cloudflare</strong> — proxies our website for security and performance and may process request metadata (IP address, headers). <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">cloudflare.com/privacypolicy</a></li>
+      <li><strong>Cloudflare</strong> — proxies our website for security and performance and may process request metadata (IP address, headers). It also counts visits to our website (pages viewed, country, browser type) without cookies, so we can see how the site is used. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">cloudflare.com/privacypolicy</a></li>
       <li><strong>PostHog</strong> — privacy-respecting product analytics (how the app is used). Events are tied to your internal user identifier, never your name or email, and are not used for advertising. <a href="https://posthog.com/privacy" target="_blank" rel="noopener">posthog.com/privacy</a></li>
     </ul>
     <p>We do not sell, rent, or share your personal data with any third party for marketing or commercial purposes.</p>
@@ -199,7 +236,7 @@
     <p>If you are in the European Economic Area (EEA), UK, or Switzerland, we process your personal data under the following legal bases:</p>
     <ul>
       <li><strong>Contract performance</strong> — your email, username, and age are necessary to provide the account, leaderboard, and social services you signed up for.</li>
-      <li><strong>Legitimate interests</strong> — keeping the community safe (moderation), preventing abuse, and responding to feedback.</li>
+      <li><strong>Legitimate interests</strong> — keeping the community safe (moderation), preventing abuse, understanding how the app is used, and responding to feedback.</li>
       <li><strong>Consent</strong> — optional profile details, marketing communications, and waitlist sign-ups; you can withdraw at any time.</li>
     </ul>
 
@@ -208,7 +245,7 @@
     <ul>
       <li><strong>Access</strong> — request a copy of the personal data we hold about you.</li>
       <li><strong>Correction</strong> — edit your username, bio, and profile details in-app, or ask us to correct data.</li>
-      <li><strong>Deletion ("right to be forgotten")</strong> — delete your account directly in the app (Profile → Delete my account), which erases your account, username, profile, scores, posts, comments, follows, and other social data from our servers. You can also email us.</li>
+      <li><strong>Deletion ("right to be forgotten")</strong> — delete your account in the app (Profile → Settings → Delete my account), which erases your account, username, profile, scores, lifts, posts, photos, videos, messages, comments, follows, and other social data from our servers. You can also do this without the app: see <a href="/delete-account.html">how to delete your account</a>.</li>
       <li><strong>Portability</strong> — receive your data in a structured, machine-readable format.</li>
       <li><strong>Objection / Restriction</strong> — object to or restrict certain processing activities.</li>
       <li><strong>California (CCPA)</strong> — California residents have the right to know, delete, and opt-out of the sale of personal information. We do not sell personal information.</li>
@@ -216,7 +253,7 @@
     <p>To exercise any of these rights, email <a href="mailto:customerfeedback@vorso.org">customerfeedback@vorso.org</a>. We will respond within 30 days.</p>
 
     <h2>9. Data Security</h2>
-    <p>Authentication is managed through AWS Cognito, which enforces industry-standard security including encrypted storage and TLS in transit. Our backend runs on AWS with access controls and encrypted storage. Our website is served over HTTPS with HSTS enforced. We do not store passwords — sign-in uses one-time codes only.</p>
+    <p>Authentication is managed through AWS Cognito, which enforces industry-standard security including encrypted storage and TLS in transit. Our backend runs on AWS with access controls and encrypted storage. Our website is served over HTTPS with HSTS enforced. You sign in with a one-time code sent to your email, or with a password if you set one. Passwords are held by AWS Cognito in a protected form, and we can never see them. We keep encrypted backups of our database for up to 35 days, so deleted data disappears from those within that time.</p>
 
     <h2>10. Age Requirement</h2>
     <p>VORSO is intended for adults. You must be <strong>18 or older</strong> to create an account or use the Service, as set out in our <a href="/terms.html">Terms of Service</a>. We collect your date of birth solely to verify this. We do not knowingly collect personal data from anyone under 18. If you believe someone under 18 has provided us with their data, contact us and we will delete it promptly.</p>

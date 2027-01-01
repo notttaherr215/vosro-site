@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["9Z8D4F95W8.com.vorso.app"],
+        "components": [{ "/": "/c/*", "comment": "Challenge invites" }]
+      }
+    ]
+  }
+}
