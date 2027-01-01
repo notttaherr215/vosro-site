@@ -9,6 +9,13 @@
   <meta property="og:description" content="Turn your workouts into playable challenges your followers can take on. Join VORSO's first wave of creators." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://vorso.org/creators.html" />
+  <link rel="canonical" href="https://vorso.org/creators.html" />
+  <meta name="theme-color" content="#07070d" />
+  <meta name="apple-itunes-app" content="app-id=6774965681" />
+  <link rel="icon" href="/assets/icon-180.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/assets/icon-180.png" />
+  <meta property="og:image" content="https://vorso.org/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <style>
     :root {
       --bg: #07070d;
@@ -19,7 +26,7 @@
       --orange: #ff6b35;
       --gold: #f5c842;
       --white: #efefef;
-      --muted: #6b6b8a;
+      --muted: #9494b0;
       --grad: linear-gradient(135deg, var(--blue), var(--orange));
       --spade: #4a9eff;
       --heart: #ff5f7e;
@@ -155,13 +162,41 @@
       .creator-apply { padding: 32px 22px; }
       footer { padding: 24px 20px; flex-direction: column; align-items: flex-start; }
     }
+    /* LOGO, PHONE MENU, KEYBOARD FOCUS */
+    .nav-logo, .footer-logo { display: inline-flex; align-items: center; gap: 12px; color: var(--white); text-decoration: none; font-weight: 900; font-size: 1.15rem; letter-spacing: 0.16em; background: none; -webkit-text-fill-color: currentColor; }
+    .nav-logo img, nav.scrolled .nav-logo img { height: 40px; width: auto; display: block; }
+    footer .footer-logo { font-size: 1rem; color: var(--white); }
+    .footer-logo img { height: 32px; width: auto; display: block; }
+    .nav-menu { display: none; position: relative; }
+    .nav-menu summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--white); }
+    .nav-menu summary::-webkit-details-marker { display: none; }
+    .nav-menu svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+    .nav-menu div { position: absolute; right: 0; top: 52px; min-width: 190px; padding: 8px; background: var(--surface2); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
+    .nav-menu a { display: block; padding: 12px 14px; color: var(--white); text-decoration: none; font-size: 0.95rem; font-weight: 600; border-radius: 8px; }
+    .nav-menu a:hover { background: var(--border); }
+    a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+    @media (max-width: 640px) {
+      nav, nav.scrolled { padding: 10px 16px; }
+      .nav-logo { gap: 9px; font-size: 1rem; }
+      .nav-logo img, nav.scrolled .nav-logo img { height: 30px; }
+      .nav-right { gap: 6px; }
+      .nav-social { display: none; }
+      .nav-menu { display: block; }
+      .hero, .chero { padding-top: 116px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
   </style>
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
 
   <nav id="nav">
     <div class="nav-left">
-      <a href="/" class="nav-logo"><img src="/assets/vorso-logo.png" alt="VORSO" /></a>
+      <a href="/" class="nav-logo"><img src="/assets/vorso-mark.webp" alt="" width="45" height="40" />VORSO</a>
       <a href="/about.html" class="nav-link">Our Journey</a>
       <a href="/creators.html" class="nav-link active">For Creators</a>
     </div>
@@ -175,6 +210,10 @@
         </a>
       </div>
       <a href="https://apps.apple.com/app/id6774965681" class="nav-cta">Download</a>
+      <details class="nav-menu">
+        <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+        <div><a href="/about.html">Our Journey</a><a href="/creators.html">For Creators</a><a href="/support.html">Support</a></div>
+      </details>
     </div>
   </nav>
 
@@ -235,11 +274,11 @@
       <p>Send this over and we'll be in touch to set up a quick 15-minute call — where we'll talk terms, rewards, and what you'd love to do with VORSO. No pressure, no fixed script.</p>
       <form class="creator-form" id="creator-form">
         <div class="row2">
-          <input type="text" id="cr-name" placeholder="Your name" required />
-          <input type="text" id="cr-ig" placeholder="Instagram @handle" required />
+          <input type="text" id="cr-name" aria-label="Your name" placeholder="Your name" required />
+          <input type="text" id="cr-ig" aria-label="Instagram handle" placeholder="Instagram @handle" required />
         </div>
-        <input type="text" id="cr-followers" placeholder="Roughly how many followers? (optional)" />
-        <textarea id="cr-msg" rows="3" placeholder="What would you love to do with VORSO? (optional)"></textarea>
+        <input type="text" id="cr-followers" aria-label="Roughly how many followers? Optional" placeholder="Roughly how many followers? (optional)" />
+        <textarea id="cr-msg" aria-label="What would you love to do with VORSO? Optional" rows="3" placeholder="What would you love to do with VORSO? (optional)"></textarea>
         <button type="submit" id="cr-btn">Apply to become a founding creator →</button>
       </form>
       <p class="creator-hint" id="creator-hint">Opening your email app — just hit send and it comes straight to us. Not working? Email <a href="mailto:taher@vorso.org?subject=VORSO%20Founding%20Creator">taher@vorso.org</a>.</p>
@@ -255,7 +294,7 @@
 
   <!-- FOOTER -->
   <footer>
-    <a href="/"><img src="/assets/vorso-logo.png" alt="VORSO" style="height:92px;width:auto;" /></a>
+    <a href="/" class="footer-logo"><img loading="lazy" src="/assets/vorso-mark.webp" alt="" width="45" height="40" />VORSO</a>
     <p>&copy; 2026 VORSO. All rights reserved.</p>
     <div class="footer-social">
       <a href="https://instagram.com/playvorso" target="_blank" rel="noopener noreferrer" aria-label="VORSO on Instagram">
@@ -297,6 +336,15 @@
         window.location.href =
           `mailto:taher@vorso.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         document.getElementById('creator-hint').style.display = 'block';
+      });
+    }
+  
+    /* There is no Android app yet, so on an Android phone send people to the waitlist instead */
+    if (/Android/i.test(navigator.userAgent)) {
+      document.querySelectorAll('a[href*="apps.apple.com"]').forEach(a => {
+        a.href = '/#waitlist';
+        if (a.classList.contains('appstore-badge')) a.style.display = 'none';
+        else a.textContent = a.classList.contains('nav-cta') ? 'Android' : 'Tell me when Android lands →';
       });
     }
   </script>
