@@ -20,9 +20,15 @@
   <meta name="twitter:image" content="https://vorso.org/assets/og-image.png" />
 
   <!-- Favicon -->
-  <link rel="icon" href="/assets/vorso-logo.png" type="image/png" />
-  <link rel="apple-touch-icon" href="/assets/vorso-logo.png" />
 
+  <link rel="canonical" href="https://vorso.org/" />
+  <meta name="theme-color" content="#07070d" />
+  <meta name="apple-itunes-app" content="app-id=6774965681" />
+  <link rel="icon" href="/assets/icon-180.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/assets/icon-180.png" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"MobileApplication","name":"VORSO","operatingSystem":"iOS 17 or later","applicationCategory":"HealthApplication","url":"https://vorso.org/","installUrl":"https://apps.apple.com/app/id6774965681","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}}
+  </script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -35,7 +41,7 @@
       --orange: #ff6b35;
       --gold: #f5c842;
       --white: #efefef;
-      --muted: #6b6b8a;
+      --muted: #9494b0;
       --grad: linear-gradient(135deg, var(--blue), var(--orange));
       --spade: #4a9eff;
       --heart: #ff5f7e;
@@ -196,6 +202,7 @@
     .form-row button:hover { opacity: 0.88; }
     .form-row button:active { transform: scale(0.98); }
     .form-note { font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 12px; }
+    .form-note a { color: var(--blue); }
     .success-msg { display: none; text-align: center; padding: 20px 0; }
     .success-headline { font-size: 1.05rem; font-weight: 700; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
 
@@ -287,7 +294,7 @@
     .faq-icon { font-size: 1.1rem; transition: transform 0.25s; flex-shrink: 0; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
     .faq-item.open .faq-icon { transform: rotate(45deg); }
     .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.25s; font-size: 0.92rem; color: var(--muted); line-height: 1.75; }
-    .faq-item.open .faq-a { max-height: 300px; padding: 0 26px 22px; }
+    .faq-item.open .faq-a { max-height: 900px; padding: 0 26px 22px; }
 
     /* TRUST STRIP */
     .trust-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 4px; }
@@ -346,15 +353,41 @@
       .cd-num { font-size: 1.9rem; }
       .cd-block { min-width: 64px; padding: 16px 16px; }
     }
+    /* LOGO, PHONE MENU, KEYBOARD FOCUS */
+    .nav-logo, .footer-logo { display: inline-flex; align-items: center; gap: 12px; color: var(--white); text-decoration: none; font-weight: 900; font-size: 1.15rem; letter-spacing: 0.16em; background: none; -webkit-text-fill-color: currentColor; }
+    .nav-logo img, nav.scrolled .nav-logo img { height: 40px; width: auto; display: block; }
+    footer .footer-logo { font-size: 1rem; color: var(--white); }
+    .footer-logo img { height: 32px; width: auto; display: block; }
+    .nav-menu { display: none; position: relative; }
+    .nav-menu summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--white); }
+    .nav-menu summary::-webkit-details-marker { display: none; }
+    .nav-menu svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+    .nav-menu div { position: absolute; right: 0; top: 52px; min-width: 190px; padding: 8px; background: var(--surface2); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
+    .nav-menu a { display: block; padding: 12px 14px; color: var(--white); text-decoration: none; font-size: 0.95rem; font-weight: 600; border-radius: 8px; }
+    .nav-menu a:hover { background: var(--border); }
+    a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+    @media (max-width: 640px) {
+      nav, nav.scrolled { padding: 10px 16px; }
+      .nav-logo { gap: 9px; font-size: 1rem; }
+      .nav-logo img, nav.scrolled .nav-logo img { height: 30px; }
+      .nav-right { gap: 6px; }
+      .nav-social { display: none; }
+      .nav-menu { display: block; }
+      .hero, .chero { padding-top: 116px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
   </style>
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
 
   <nav id="nav">
     <div class="nav-left">
-      <a href="/" class="nav-logo">
-        <img src="/assets/vorso-logo.png" alt="VORSO" />
-      </a>
+      <a href="/" class="nav-logo"><img src="/assets/vorso-mark.webp" alt="" width="45" height="40" />VORSO</a>
       <a href="/about.html" class="nav-link">Our Journey</a>
       <a href="/creators.html" class="nav-link">For Creators</a>
     </div>
@@ -368,14 +401,17 @@
         </a>
       </div>
       <a href="https://apps.apple.com/app/id6774965681" class="nav-cta">Download</a>
+      <details class="nav-menu">
+        <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+        <div><a href="/about.html">Our Journey</a><a href="/creators.html">For Creators</a><a href="/support.html">Support</a></div>
+      </details>
     </div>
   </nav>
-
-  <div class="hero-glow" id="heroGlow"></div>
 
   <!-- HERO -->
   <section class="hero">
     <div class="hero-bg"></div>
+    <div class="hero-glow" id="heroGlow"></div>
     <div class="badge"><div class="badge-dot"></div> Out now on iOS</div>
     <h1>Train Like<br /><span class="grad">It's a Game.</span></h1>
     <p>Race through rep decks, call your numbers head-to-head, and chase GPS runs — then climb global leaderboards, follow friends, and challenge anyone to beat your best.</p>
@@ -395,7 +431,7 @@
         <div class="play-card" onclick="drawCard(this,'♣','Sit-ups')"><div class="suit">♣</div><div class="ex">Sit-ups</div></div>
       </div>
       <button class="draw-btn" onclick="drawRandom()">Draw a card →</button>
-      <div class="drawn-result" id="drawnResult"></div>
+      <div class="drawn-result" id="drawnResult" aria-live="polite"></div>
     </div>
 
     <!-- WAITLIST -->
@@ -403,11 +439,11 @@
       <h2>Android's coming.</h2>
       <p>VORSO is live on iOS today. Drop your email and we'll tell you the moment the Android version lands.</p>
       <form class="form-row" id="waitlist-form">
-        <input type="text" id="wl-name" placeholder="Your name" required />
-        <input type="email" id="wl-email" placeholder="Your email address" required />
+        <input type="text" id="wl-name" aria-label="Your name" autocomplete="name" placeholder="Your name" required />
+        <input type="email" id="wl-email" aria-label="Your email address" autocomplete="email" placeholder="Your email address" required />
         <button type="submit" id="wl-btn">Notify me →</button>
       </form>
-      <p style="font-size:0.8rem;color:var(--muted);margin-top:12px;">One email when Android's ready. No spam. · Built for 18+ — exercise within your limits.</p>
+      <p class="form-note" id="wl-error" role="alert" style="color:var(--heart)" hidden>That didn't go through. Check your connection and try again, or email <a href="mailto:customerfeedback@vorso.org">customerfeedback@vorso.org</a>.</p>
       <div class="success-msg" id="success-msg">
         <div style="font-size:2.5rem;margin-bottom:10px;">🎉</div>
         <div class="success-headline" style="font-size:1.15rem;margin-bottom:6px;">You're on the list.</div>
@@ -416,13 +452,13 @@
           <p style="font-size:0.9rem;font-weight:700;color:var(--white);margin-bottom:6px;">While you're here — what are you hoping VORSO will do for you?</p>
           <p style="font-size:0.82rem;color:var(--muted);margin-bottom:14px;">Takes 30 seconds. Helps us build the right thing.</p>
           <form id="feedback-form" style="display:flex;flex-direction:column;gap:10px;">
-            <textarea id="fb-message" placeholder="e.g. I want to stay accountable, beat my friends, actually enjoy working out…" rows="3" required style="background:var(--bg);border:1px solid var(--border);color:var(--white);font-size:0.88rem;padding:12px 14px;border-radius:10px;resize:none;outline:none;font-family:inherit;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+            <textarea id="fb-message" aria-label="What are you hoping VORSO will do for you?" placeholder="e.g. I want to stay accountable, beat my friends, actually enjoy working out…" rows="3" required style="background:var(--bg);border:1px solid var(--border);color:var(--white);font-size:0.88rem;padding:12px 14px;border-radius:10px;resize:none;outline:none;font-family:inherit;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'"></textarea>
             <button type="submit" id="fb-btn" style="background:var(--grad);color:#fff;font-size:0.88rem;font-weight:700;padding:12px;border:none;border-radius:10px;cursor:pointer;transition:opacity 0.2s;" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">Send →</button>
           </form>
           <div id="feedback-sent" style="display:none;font-size:0.88rem;color:var(--muted);padding:10px 0;">Thanks — that really helps 🙏</div>
         </div>
       </div>
-      <p class="form-note">No spam. One email when Android's ready, that's it. By joining, you agree to our <a href="/privacy.html">Privacy Policy</a> and <a href="/terms.html">Terms</a>.</p>
+      <p class="form-note">No spam. One email when Android's ready, that's it. 18+ only. By joining, you agree to our <a href="/privacy.html">Privacy Policy</a> and <a href="/terms.html">Terms</a>.</p>
     </div>
   </section>
 
@@ -430,7 +466,7 @@
   <section class="section">
     <div class="section-label reveal">How to Play</div>
     <h2 class="reveal d1">Four ways to play.<br />One simple loop.</h2>
-    <p class="reveal d2">Whichever game you pick, it's the same rhythm — choose your challenge, put in the work, and watch it count. No equipment, no fudging.</p>
+    <p class="reveal d2">Whichever game you pick, it's the same rhythm — choose your challenge, put in the work, and watch it count.</p>
     <div class="steps">
       <div class="step reveal d1"><div class="step-num">01</div><h3>Pick a Game</h3><p>Card Battle Arena (a deck of reps), The Call (call your reps out loud), or The Chase — race a distance, or chase a lift PR.</p></div>
       <div class="step reveal d2"><div class="step-num">02</div><h3>Play &amp; Track</h3><p>Reps, rep-calls, or GPS distance &amp; pace — tracked live as you go. The app keeps you honest.</p></div>
@@ -506,12 +542,12 @@
   <section class="section" style="padding-top:0">
     <div class="section-label reveal">FAQ</div>
     <h2 class="reveal d1">Questions answered.</h2>
-    <p class="reveal d2">Everything you want to know before it drops.</p>
+    <p class="reveal d2">What people ask before their first game.</p>
     <div class="faq reveal">
 
       <div class="faq-item" onclick="toggleFaq(this)">
         <div class="faq-q">Do I need any equipment?<span class="faq-icon">+</span></div>
-        <div class="faq-a">None. Every exercise in VORSO uses your bodyweight — push-ups, squats, lunges, sit-ups and more. You just need a bit of floor space and something to prove.</div>
+        <div class="faq-a">Not for most of it. Card Battle Arena and The Call use your bodyweight — push-ups, squats, lunges, sit-ups and more — so a bit of floor space is enough. For a run you need your phone and some shoes. Only the lift side of The Chase needs weights.</div>
       </div>
 
       <div class="faq-item" onclick="toggleFaq(this)">
@@ -587,7 +623,7 @@
 
   <!-- FOOTER -->
   <footer>
-    <a href="/"><img src="/assets/vorso-logo.png" alt="VORSO" style="height:92px;width:auto;" /></a>
+    <a href="/" class="footer-logo"><img loading="lazy" src="/assets/vorso-mark.webp" alt="" width="45" height="40" />VORSO</a>
     <p>&copy; 2026 VORSO. All rights reserved.</p>
     <div class="footer-social">
       <a href="https://instagram.com/playvorso" target="_blank" rel="noopener noreferrer" aria-label="VORSO on Instagram">
@@ -597,7 +633,7 @@
         <svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.46l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41z"/></svg>
       </a>
     </div>
-    <a href="/about.html">Our Journey</a> · <a href="/creators.html">For Creators</a> · <a href="/support.html">Support</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Service</a>
+    <div class="flinks"><a href="/about.html">Our Journey</a> · <a href="/creators.html">For Creators</a> · <a href="/support.html">Support</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Service</a></div>
   </footer>
 
   <script>
@@ -610,7 +646,14 @@
       const isOpen = el.classList.contains('open');
       document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
       if (!isOpen) el.classList.add('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.querySelector('.faq-q').setAttribute('aria-expanded', i.classList.contains('open')));
     }
+    /* Let the questions and cards work from a keyboard and a screen reader */
+    document.querySelectorAll('.faq-q, .play-card').forEach(el => {
+      el.setAttribute('role', 'button'); el.tabIndex = 0;
+      if (el.matches('.faq-q')) el.setAttribute('aria-expanded', 'false');
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } });
+    });
 
     /* Mouse glow */
     const glow = document.getElementById('heroGlow');
@@ -671,6 +714,7 @@
         const email = document.getElementById('wl-email').value.trim();
         const btn   = document.getElementById('wl-btn');
         btn.textContent = 'Sending…'; btn.disabled = true;
+        const wlError = document.getElementById('wl-error'); wlError.hidden = true;
         try {
           const res  = await fetch(FEEDBACK_URL, {
             method: 'POST',
@@ -683,10 +727,10 @@
             waitlistForm.style.display = 'none';
             document.getElementById('success-msg').style.display = 'block';
           } else {
-            btn.textContent = 'Notify me →'; btn.disabled = false;
+            btn.textContent = 'Notify me →'; btn.disabled = false; wlError.hidden = false;
           }
         } catch {
-          btn.textContent = 'Notify me →'; btn.disabled = false;
+          btn.textContent = 'Notify me →'; btn.disabled = false; wlError.hidden = false;
         }
       });
     }
@@ -711,6 +755,15 @@
       });
     }
 
+  
+    /* There is no Android app yet, so on an Android phone send people to the waitlist instead */
+    if (/Android/i.test(navigator.userAgent)) {
+      document.querySelectorAll('a[href*="apps.apple.com"]').forEach(a => {
+        a.href = '/#waitlist';
+        if (a.classList.contains('appstore-badge')) a.style.display = 'none';
+        else a.textContent = a.classList.contains('nav-cta') ? 'Android' : 'Tell me when Android lands →';
+      });
+    }
   </script>
 </body>
 </html>
